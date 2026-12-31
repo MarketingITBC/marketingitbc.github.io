@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Mahasiswa Baru — ITBC Campus</title>
+  <meta name="description" content="Formulir resmi Penerimaan Mahasiswa Baru Institut Teknologi dan Bisnis Carnegie (ITBC Campus)." />
+  <link rel="icon" type="image/png" href="assets/itbc-shield.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Editorial Luxury Curtain Intro (1x per session, click anywhere to skip) -->
+  <div id="introSplash" class="intro-splash" role="presentation">
+    <div class="curtain-frame" aria-hidden="true">
+      <span class="cf-corner cf-tl"></span>
+      <span class="cf-corner cf-tr"></span>
+      <span class="cf-corner cf-bl"></span>
+      <span class="cf-corner cf-br"></span>
+    </div>
+    <div class="curtain-center">
+      <div class="curtain-eyebrow">MEDAN &nbsp;&middot;&nbsp; SUMATERA UTARA</div>
+      <div class="curtain-logo-wrap">
+        <img src="assets/itbc-logo-transparent.png" alt="ITBC Campus — Institut Teknologi dan Bisnis Carnegie" class="curtain-logo" />
+      </div>
+      <div class="curtain-rule"></div>
+      <div class="curtain-tagline">Your Global Future Starts Here.</div>
+    </div>
+    <div class="curtain-bottom">
+      <span>Official Admissions Portal</span>
+      <button type="button" class="curtain-skip" id="splashSkipBtn">Skip</button>
+    </div>
+  </div>
+
+  <div class="top-accent"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" id="brandHomeLink" aria-label="ITBC Campus Beranda">
+        <img src="assets/itbc-logo-transparent.png" alt="ITBC Campus — Institut Teknologi dan Bisnis Carnegie" class="brand-logo" />
+      </a>
+      <nav class="nav-tabs" aria-label="Menu Pendaftaran">
+        <button type="button" class="nav-tab active" data-mode="home">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-tab" data-mode="register">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span>Daftar</span>
+        </button>
+        <button type="button" class="nav-tab" data-mode="payment">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Bukti Bayar</span>
+        </button>
+        <button type="button" class="nav-tab" data-mode="portal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Portal Info</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 0: BERANDA / LANDING PAGE ==================== -->
+  <div id="homeView" class="home-view">
+    <!-- Hero Landing -->
+    <section class="lp-hero">
+      <img src="assets/itbc-shield.png" alt="" class="lp-hero-watermark" aria-hidden="true" />
+      <div class="container lp-hero-grid">
+        <div class="lp-hero-copy">
+          <span class="lp-eyebrow">Intake 2027/2028 &bull; Sarjana's Degree (S1)</span>
+          <h1 class="lp-title">Your Global Future<br/><span>Starts Here.</span></h1>
+          <p class="lp-lead">
+            Selamat datang di portal resmi <strong>Institut Teknologi dan Bisnis Carnegie (ITBC Campus)</strong>. Bangun karier teknologi &amp; bisnis global bersama dosen praktisi dan kurikulum berbasis praktik langsung di lapangan.
+          </p>
+          <div class="lp-cta-row">
+            <button type="button" class="btn lp-btn-primary" data-switch="register">
+              <span>Daftar Sekarang</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn lp-btn-ghost" data-switch="portal">
+              <span>Portal Mahasiswa</span>
+            </button>
+          </div>
+          <div class="lp-stats">
+            <div class="lp-stat">
+              <strong>50%</strong>
+              <span>Beasiswa Yayasan</span>
+            </div>
+            <div class="lp-stat-div"></div>
+            <div class="lp-stat">
+              <strong>3 Prodi S1</strong>
+              <span>IS &bull; IT &bull; Entrepreneurship</span>
+            </div>
+            <div class="lp-stat-div"></div>
+            <div class="lp-stat">
+              <strong>2 Pilihan Kelas</strong>
+              <span>Regular &amp; International</span>
+            </div>
+          </div>
+        </div>
+        <div class="lp-hero-visual">
+          <div class="lp-building-aura"></div>
+          <img src="assets/itbc-campus.png" alt="Gedung Kampus ITB Carnegie (ITBC Campus) Medan" class="lp-building-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan ITBC Campus -->
+    <section class="lp-section">
+      <div class="container">
+        <div class="lp-sec-head">
+          <span class="lp-sec-eyebrow">Mengapa ITBC Campus</span>
+          <h2>Invest in Your Future with ITBC Campus</h2>
+          <p>Dirancang agar lulusan siap bersaing di dunia kerja modern maupun membangun bisnis sendiri.</p>
+        </div>
+        <div class="lp-features">
+          <article class="lp-feat-card">
+            <div class="lp-feat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>Beasiswa Yayasan</h3>
+            <p>Dapatkan kesempatan keringanan biaya kuliah melalui program Beasiswa Yayasan hingga <strong>50%</strong> bagi pendaftar awal.</p>
+          </article>
+          <article class="lp-feat-card">
+            <div class="lp-feat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Regular &amp; International Class</h3>
+            <p>Tersedia dua pilihan kelas — <strong>Regular Class</strong> dan <strong>International Class</strong> — menyesuaikan tujuan akademik &amp; karier Anda.</p>
+          </article>
+          <article class="lp-feat-card">
+            <div class="lp-feat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Dosen Praktisi</h3>
+            <p>Dibimbing langsung oleh pengajar berpengalaman &amp; praktisi industri yang membawa studi kasus nyata ke ruang kuliah.</p>
+          </article>
+          <article class="lp-feat-card">
+            <div class="lp-feat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>
+            </div>
+            <h3>Praktik Langsung di Lapangan</h3>
+            <p>Kurikulum berbasis praktik langsung di lapangan sehingga mahasiswa menguasai keterampilan nyata sejak bangku kuliah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Studi S1 -->
+    <section class="lp-section lp-section-alt">
+      <div class="container">
+        <div class="lp-sec-head">
+          <span class="lp-sec-eyebrow">Program Studi (S1)</span>
+          <h2>Pilih Jalur Masa Depan Anda</h2>
+          <p>Klik salah satu program studi di bawah untuk langsung menuju formulir pendaftaran.</p>
+        </div>
+        <div class="lp-programs">
+          <button type="button" class="lp-prog-card" data-pick-major="Information Systems ( IS )">
+            <span class="lp-prog-code">IS</span>
+            <h3>Information Systems</h3>
+            <p>Sistem informasi bisnis, analisis data, dan manajemen teknologi enterprise.</p>
+            <span class="lp-prog-cta">Daftar Jurusan Ini &rarr;</span>
+          </button>
+          <button type="button" class="lp-prog-card" data-pick-major="Information Technology ( IT )">
+            <span class="lp-prog-code">IT</span>
+            <h3>Information Technology</h3>
+            <p>Rekayasa perangkat lunak, jaringan, keamanan siber, dan pengembangan aplikasi.</p>
+            <span class="lp-prog-cta">Daftar Jurusan Ini &rarr;</span>
+          </button>
+          <button type="button" class="lp-prog-card" data-pick-major="Entrepreneurship">
+            <span class="lp-prog-code">ENT</span>
+            <h3>Entrepreneurship</h3>
+            <p>Bisnis digital, inovasi startup, kepemimpinan, dan strategi kewirausahaan.</p>
+            <span class="lp-prog-cta">Daftar Jurusan Ini &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase Beasiswa & Marketing -->
+    <section class="lp-section">
+      <div class="container lp-scholar-grid">
+        <div class="lp-poster-wrap">
+          <img src="assets/itbc-poster.jpg" alt="Poster Resmi ITBC Campus Intake 2027/2028 — 50% Scholarship" class="lp-poster-img" />
+        </div>
+        <div class="lp-scholar-copy">
+          <span class="lp-gold-pill">Program Beasiswa Resmi</span>
+          <h2>50% Beasiswa Yayasan untuk 50 Pendaftar Pertama</h2>
+          <p>
+            Amankan kursi &amp; kuota beasiswa Anda lebih awal. Untuk informasi lengkap mengenai jenis beasiswa lainnya (Beasiswa Prestasi, Sibling, Anak Guru/Dosen, atau ketentuan khusus), silakan langsung hubungi <strong>Tim Marketing ITBC Campus</strong>.
+          </p>
+          <div class="lp-mkt-grid">
+            <a href="https://wa.me/6285178799919?text=Halo%20Tim%20Marketing%20ITBC%20Campus%2C%20saya%20ingin%20bertanya%20mengenai%20informasi%20beasiswa%20dan%20pendaftaran%20mahasiswa%20baru." target="_blank" rel="noopener" class="lp-mkt-card">
+              <span class="lp-mkt-label">Tim Marketing 1</span>
+              <strong>0851-7879-9919</strong>
+              <small>Chat WhatsApp &rarr;</small>
+            </a>
+            <a href="https://wa.me/6282297999368?text=Halo%20Tim%20Marketing%20ITBC%20Campus%2C%20saya%20ingin%20bertanya%20mengenai%20informasi%20beasiswa%20dan%20pendaftaran%20mahasiswa%20baru." target="_blank" rel="noopener" class="lp-mkt-card">
+              <span class="lp-mkt-label">Tim Marketing 2</span>
+              <strong>0822-9799-9368</strong>
+              <small>Chat WhatsApp &rarr;</small>
+            </a>
+          </div>
+          <div class="lp-scholar-actions">
+            <button type="button" class="btn btn-primary" data-switch="register">Daftar &amp; Amankan Kuota &rarr;</button>
+            <button type="button" class="btn btn-secondary" data-switch="payment">Upload Bukti Bayar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi & Kanal Resmi -->
+    <section class="lp-location">
+      <div class="container lp-loc-grid">
+        <div>
+          <span class="lp-eyebrow" style="color:#fde68a;">Kunjungi Kampus Kami</span>
+          <h2>Institut Teknologi dan Bisnis Carnegie</h2>
+          <p class="lp-address">
+            Jl. Emas No. 10 (Yang Lim Building / Yang Lim Plaza),<br/>
+            Kel. Sei Rengas II, Kec. Medan Area, Kota Medan, Sumatera Utara
+          </p>
+          <a href="https://maps.google.com/?q=Institut+Teknologi+dan+Bisnis+Carnegie+Medan" target="_blank" rel="noopener" class="btn lp-btn-ghost" style="margin-top:8px;">
+            Buka di Google Maps &rarr;
+          </a>
+        </div>
+        <div class="lp-channels">
+          <a href="https://itbcarnegie.com" target="_blank" rel="noopener" class="lp-channel-row">
+            <span>Website Resmi</span>
+            <strong>itbcarnegie.com &rarr;</strong>
+          </a>
+          <a href="https://instagram.com/itbcarnegie_official" target="_blank" rel="noopener" class="lp-channel-row">
+            <span>Instagram</span>
+            <strong>@itbcarnegie_official &rarr;</strong>
+          </a>
+          <a href="https://wa.me/6285178799919" target="_blank" rel="noopener" class="lp-channel-row">
+            <span>Hotline Marketing</span>
+            <strong>0851-7879-9919 / 0822-9799-9368</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hero Section (untuk mode Daftar & Bukti Bayar) -->
+  <section id="top" class="hero hidden">
+    <img src="assets/itbc-shield.png" alt="" class="hero-watermark" aria-hidden="true" />
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Penerimaan Mahasiswa Baru</span>
+        <h1 class="hero-title" id="heroTitle">Formulir Pendaftaran Resmi</h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          Lengkapi data diri, pilihan program studi, dan unggah bukti pembayaran Anda. Seluruh data tercatat langsung ke sistem administrasi Institut Teknologi dan Bisnis Carnegie.
+        </p>
+        <div class="hero-programs">
+          <span class="program-chip">Information Systems (IS)</span>
+          <span class="program-chip">Information Technology (IT)</span>
+          <span class="program-chip">Entrepreneurship</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Ringkasan Biaya Awal</div>
+        <div class="fee-line">
+          <span>Uang Registrasi</span>
+          <strong id="heroRegFee">Rp 700.000</strong>
+        </div>
+        <div class="fee-line">
+          <span>Uang Kegiatan</span>
+          <strong id="heroActFee">Rp 2.000.000</strong>
+        </div>
+        <div class="hero-card-note">
+          Bukti pembayaran dapat langsung diunggah pada langkah terakhir atau menyusul melalui tab <em>Upload Bukti Bayar</em>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="container main-content hidden" id="mainWorkspace">
+    <!-- ==================== VIEW 1: REGISTRATION FORM ==================== -->
+    <section id="registerView" class="card form-card">
+      <!-- Progress Stepper -->
+      <div class="stepper" role="tablist" aria-label="Tahapan Pendaftaran">
+        <button type="button" class="step active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-meta">
+            <strong>Data Pribadi</strong>
+            <small>Sesuai KTP / ID</small>
+          </span>
+        </button>
+        <div class="step-line"></div>
+        <button type="button" class="step" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-meta">
+            <strong>Kontak &amp; Akademik</strong>
+            <small>Sekolah &amp; Jurusan</small>
+          </span>
+        </button>
+        <div class="step-line"></div>
+        <button type="button" class="step" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-meta">
+            <strong>Bukti Pembayaran</strong>
+            <small>Upload &amp; Konfirmasi</small>
+          </span>
+        </button>
+      </div>
+
+      <div id="formAlert" class="alert hidden" role="alert"></div>
+
+      <form id="registrationForm" novalidate>
+        <!-- Honeypot anti-bot (tersembunyi untuk manusia) -->
+        <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
+          <label for="regWebsite">Website</label>
+          <input type="text" id="regWebsite" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <!-- STEP 1: DATA PRIBADI -->
+        <div class="form-step active" data-step-panel="1">
+          <div class="step-header">
+            <h2>Data Pribadi Calon Mahasiswa</h2>
+            <p>Isi data dengan lengkap dan benar sesuai identitas resmi (KTP / Akta Kelahiran / Kartu Keluarga).</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field span-2">
+              <label for="fullName">Full Name <span class="hint">(as per ID)</span> <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="Contoh: Alexander Fernando Delis" required autocomplete="name" />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="placeOfBirth">Place Of Birth <span class="hint">(Tempat Lahir)</span> <span class="req">*</span></label>
+              <input type="text" id="placeOfBirth" name="placeOfBirth" placeholder="Contoh: Medan" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="dateOfBirth">Date Of Birth <span class="hint">(Tanggal Lahir)</span> <span class="req">*</span></label>
+              <input type="date" id="dateOfBirth" name="dateOfBirth" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="motherName">Mother's Maiden Name <span class="hint">(Nama Gadis Ibu)</span> <span class="req">*</span></label>
+              <input type="text" id="motherName" name="motherName" placeholder="Contoh: Suryani" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="religion">Religion <span class="hint">(Agama)</span> <span class="req">*</span></label>
+              <select id="religion" name="religion" required>
+                <option value="">— Pilih Agama —</option>
+                <option value="Islam">Islam</option>
+                <option value="Kristen Protestan">Kristen Protestan</option>
+                <option value="Katolik">Katolik</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Buddha">Buddha</option>
+                <option value="Konghucu">Konghucu</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label>Gender <span class="hint">(Jenis Kelamin)</span> <span class="req">*</span></label>
+              <div class="pill-group" data-radio-group="gender">
+                <label class="pill-option">
+                  <input type="radio" name="gender" value="Male" required />
+                  <span>Male (Laki-laki)</span>
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="gender" value="Female" />
+                  <span>Female (Perempuan)</span>
+                </label>
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="maritalStatus">Marital Status <span class="hint">(Status Perkawinan)</span> <span class="req">*</span></label>
+              <select id="maritalStatus" name="maritalStatus" required>
+                <option value="Single">Single (Belum Menikah)</option>
+                <option value="Married">Married (Menikah)</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field span-2">
+              <label for="homeAddress">Home Address <span class="hint">(Alamat Lengkap Domisili)</span> <span class="req">*</span></label>
+              <textarea id="homeAddress" name="homeAddress" rows="3" placeholder="Nama jalan, nomor rumah/komplek, kelurahan, kecamatan, kota, kode pos" required></textarea>
+              <span class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <span class="draft-status" id="draftStatus">Draf tersimpan otomatis di perangkat ini.</span>
+            <button type="button" class="btn btn-primary" data-next="2">
+              Lanjut ke Kontak &amp; Akademik
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: KONTAK & AKADEMIK -->
+        <div class="form-step" data-step-panel="2">
+          <div class="step-header">
+            <h2>Kontak, Asal Sekolah &amp; Jurusan</h2>
+            <p>Pastikan nomor WhatsApp dan email aktif agar panitia mudah mengirimkan konfirmasi pendaftaran.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="personalPhone">Personal Phone Number <span class="hint">(No. HP / WA)</span> <span class="req">*</span></label>
+              <input type="tel" id="personalPhone" name="personalPhone" placeholder="Contoh: 081234567890" required inputmode="tel" />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="parentsPhone">Parents' Phone Number <span class="hint">(Father's / Mother's Only)</span> <span class="req">*</span></label>
+              <input type="tel" id="parentsPhone" name="parentsPhone" placeholder="Contoh: 082161238468" required inputmode="tel" />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="nama@gmail.com" required autocomplete="email" />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="schoolName">Education <span class="hint">(Name Of The School / Asal SMA-SMK)</span> <span class="req">*</span></label>
+              <input type="text" id="schoolName" name="schoolName" placeholder="Contoh: SMA Bodhicitta / SMA Methodist 2 Medan" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field span-2">
+              <label>Intended Major <span class="hint">(Program Studi Pilihan)</span> <span class="req">*</span></label>
+              <div class="major-grid" id="majorGrid"></div>
+              <span class="field-error" id="majorError"></span>
+            </div>
+
+            <div class="field">
+              <label for="preferredClass">Preferred Class <span class="hint">(Pilihan Kelas)</span></label>
+              <select id="preferredClass" name="preferredClass"></select>
+            </div>
+
+            <div class="field">
+              <label for="angkatan">Angkatan / Intake</label>
+              <select id="angkatan" name="angkatan"></select>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" class="btn btn-secondary" data-prev="1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              Kembali
+            </button>
+            <button type="button" class="btn btn-primary" data-next="3">
+              Lanjut ke Bukti Pembayaran
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: BUKTI PEMBAYARAN & REVIEW -->
+        <div class="form-step" data-step-panel="3">
+          <div class="step-header">
+            <h2>Pembayaran &amp; Bukti Transfer</h2>
+            <p>Anda dapat langsung mengunggah bukti pembayaran sekarang, atau memilih <strong>Bayar Nanti</strong> dan mengunggahnya menyusul.</p>
+          </div>
+
+          <!-- Bank Transfer Info -->
+          <div class="bank-box" id="bankBox"></div>
+
+          <!-- Payment Type Selection -->
+          <div class="field">
+            <label>Status / Jenis Pembayaran Saat Ini</label>
+            <div class="payment-type-grid">
+              <label class="pay-card">
+                <input type="radio" name="paymentType" value="Belum Bayar" checked />
+                <div class="pay-card-body">
+                  <strong>Bayar Nanti</strong>
+                  <span>Daftar dulu, unggah bukti menyusul</span>
+                </div>
+              </label>
+              <label class="pay-card">
+                <input type="radio" name="paymentType" value="Uang Registrasi" />
+                <div class="pay-card-body">
+                  <strong>Uang Registrasi</strong>
+                  <span id="payLabelReg">Standar Rp 700.000</span>
+                </div>
+              </label>
+              <label class="pay-card">
+                <input type="radio" name="paymentType" value="Uang Kegiatan" />
+                <div class="pay-card-body">
+                  <strong>Uang Kegiatan</strong>
+                  <span id="payLabelAct">Standar Rp 2.000.000</span>
+                </div>
+              </label>
+              <label class="pay-card">
+                <input type="radio" name="paymentType" value="Registrasi + Uang Kegiatan" />
+                <div class="pay-card-body">
+                  <strong>Keduanya</strong>
+                  <span id="payLabelBoth">Standar Rp 2.700.000</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic Payment Inputs -->
+          <div id="paymentDetailsSection" class="payment-details hidden">
+            <div class="field-grid">
+              <div class="field" id="regAmountWrap">
+                <label for="regAmountPaid">Nominal Uang Registrasi Dibayar (Rp)</label>
+                <input type="number" id="regAmountPaid" name="regAmountPaid" min="0" step="1000" placeholder="700000" />
+                <span class="field-sub">Dapat diisi nominal cicilan (pembayaran bertahap).</span>
+              </div>
+
+              <div class="field" id="actAmountWrap">
+                <label for="actAmountPaid">Nominal Uang Kegiatan Dibayar (Rp)</label>
+                <input type="number" id="actAmountPaid" name="actAmountPaid" min="0" step="1000" placeholder="2000000" />
+                <span class="field-sub">Dapat diisi nominal cicilan (pembayaran bertahap).</span>
+              </div>
+
+              <div class="field">
+                <label for="paymentDate">Tanggal Pembayaran <span class="req">*</span></label>
+                <input type="date" id="paymentDate" name="paymentDate" />
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="notes">Catatan Pembayaran <span class="hint">(Opsional)</span></label>
+                <input type="text" id="notes" name="notes" placeholder="Contoh: Transfer a.n. orang tua / cicilan ke-1" />
+              </div>
+
+              <div class="field span-2">
+                <label>Upload Bukti Pembayaran <span class="hint">(JPG, PNG, WEBP, atau PDF — Maks. 5 MB)</span> <span class="req">*</span></label>
+                <div class="upload-zone" id="regUploadZone">
+                  <input type="file" id="regProofFile" accept="image/jpeg,image/png,image/webp,application/pdf" class="upload-input" />
+                  <div class="upload-empty" id="regUploadEmpty">
+                    <div class="upload-icon">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <strong>Klik untuk memilih file</strong> atau seret bukti transfer ke sini
+                    <span>Format gambar (JPG/PNG/WEBP) atau PDF, maksimal 5 MB</span>
+                  </div>
+                  <div class="upload-preview hidden" id="regUploadPreview"></div>
+                </div>
+                <span class="field-error" id="regProofError"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Review Box -->
+          <div class="review-box">
+            <div class="review-header">
+              <h3>Ringkasan Data Pendaftaran</h3>
+              <button type="button" class="link-btn" data-prev="1">Ubah Data</button>
+            </div>
+            <div id="reviewSummary" class="review-grid"></div>
+          </div>
+
+          <label class="consent-row">
+            <input type="checkbox" id="consentCheck" required />
+            <span>Saya menyatakan bahwa seluruh data yang diisi adalah benar dan dapat dipertanggungjawabkan untuk keperluan administrasi Penerimaan Mahasiswa Baru ITBC Campus.</span>
+          </label>
+          <span class="field-error" id="consentError"></span>
+
+          <div class="form-footer">
+            <button type="button" class="btn btn-secondary" data-prev="2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              Kembali
+            </button>
+            <button type="submit" class="btn btn-primary btn-submit" id="submitRegBtn">
+              <span class="btn-label">Kirim Pendaftaran Sekarang</span>
+              <span class="spinner hidden"></span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== VIEW 2: UPLOAD BUKTI BAYAR SUSULAN ==================== -->
+    <section id="paymentView" class="card form-card hidden">
+      <div class="step-header">
+        <h2>Upload Bukti Pembayaran Susulan</h2>
+        <p>Masukkan <strong>Registration ID</strong> dan <strong>Email terdaftar</strong> Anda untuk memverifikasi status tagihan &amp; mengunggah bukti transfer. Seluruh file bukti tersimpan privat dan hanya dapat dibuka oleh panitia PMB.</p>
+      </div>
+
+      <div id="payAlert" class="alert hidden" role="alert"></div>
+
+      <form id="standalonePayForm" novalidate>
+        <!-- Honeypot anti-bot (tersembunyi untuk manusia) -->
+        <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
+          <label for="payWebsite">Website</label>
+          <input type="text" id="payWebsite" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="lookupId">Registration ID <span class="req">*</span></label>
+            <input type="text" id="lookupId" name="lookupId" placeholder="Contoh: ITBC-2026-0001-K7M4" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="lookupEmail">Email Terdaftar <span class="req">*</span></label>
+            <div class="lookup-row">
+              <input type="email" id="lookupEmail" name="lookupEmail" placeholder="nama@gmail.com" required />
+              <button type="button" class="btn btn-navy" id="checkStatusBtn">Cek Status</button>
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+          <!-- Status Pembayaran Mahasiswa (muncul setelah Cek Status) -->
+          <div id="lookupStatusCard" class="lookup-card span-2 hidden"></div>
+
+          <div class="field">
+            <label for="subPaymentType">Jenis Pembayaran <span class="req">*</span></label>
+            <select id="subPaymentType" name="subPaymentType" required>
+              <option value="Uang Registrasi">Uang Registrasi</option>
+              <option value="Uang Kegiatan">Uang Kegiatan</option>
+              <option value="Registrasi + Uang Kegiatan">Uang Registrasi + Uang Kegiatan</option>
+            </select>
+            <span class="field-sub" id="subTypeHint">Pilihan yang sudah LUNAS akan otomatis terkunci.</span>
+          </div>
+
+          <div class="field">
+            <label for="subPaymentDate">Tanggal Pembayaran <span class="req">*</span></label>
+            <input type="date" id="subPaymentDate" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="field" id="subRegWrap">
+            <label for="subRegAmount">Nominal Uang Registrasi Dibayar (Rp)</label>
+            <input type="number" id="subRegAmount" min="0" step="1000" value="700000" />
+            <span class="field-sub" id="subRegHint"></span>
+          </div>
+
+          <div class="field hidden" id="subActWrap">
+            <label for="subActAmount">Nominal Uang Kegiatan Dibayar (Rp)</label>
+            <input type="number" id="subActAmount" min="0" step="1000" value="2000000" />
+            <span class="field-sub" id="subActHint"></span>
+          </div>
+
+          <div class="field span-2">
+            <label for="subNotes">Catatan <span class="hint">(Opsional)</span></label>
+            <input type="text" id="subNotes" placeholder="Contoh: Pelunasan Uang Kegiatan" />
+          </div>
+
+          <div class="field span-2">
+            <label>File Bukti Pembayaran <span class="hint">(JPG, PNG, WEBP, atau PDF — Maks. 5 MB)</span> <span class="req">*</span></label>
+            <div class="upload-zone" id="subUploadZone">
+              <input type="file" id="subProofFile" accept="image/jpeg,image/png,image/webp,application/pdf" class="upload-input" />
+              <div class="upload-empty" id="subUploadEmpty">
+                <div class="upload-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <strong>Klik untuk memilih file</strong> atau seret bukti transfer ke sini
+                <span>Format gambar (JPG/PNG/WEBP) atau PDF, maksimal 5 MB</span>
+              </div>
+              <div class="upload-preview hidden" id="subUploadPreview"></div>
+            </div>
+            <span class="field-error" id="subProofError"></span>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-secondary" data-switch="register">Kembali ke Pendaftaran</button>
+          <button type="submit" class="btn btn-primary btn-submit" id="submitPayBtn">
+            <span class="btn-label">Kirim Bukti Pembayaran</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== VIEW 3: PORTAL PRIBADI MAHASISWA (LOGIN-GATED PAGE) ==================== -->
+    <section id="portalView" class="portal-shell hidden">
+      <!-- STATE A: LOGIN GATEWAY (pengumuman & info terkunci sampai login) -->
+      <div id="portalLoginPanel" class="portal-gate">
+        <div class="portal-login-card portal-gate-card">
+          <img src="assets/itbc-shield.png" alt="" class="plc-watermark" aria-hidden="true" />
+          <div class="plc-head">
+            <span class="plc-badge">ITBC Student Portal</span>
+            <h2>Masuk ke Ruang Pribadi Anda</h2>
+            <p>Gunakan <strong>Registration ID</strong> dan <strong>Email terdaftar</strong> untuk membuka <strong>Kartu Prioritas ITBC</strong>, jadwal &amp; pengumuman resmi, status pembayaran, serta profil mahasiswa baru Anda.</p>
+          </div>
+
+          <div class="gate-features">
+            <span class="gate-chip">Kartu Prioritas ITBC</span>
+            <span class="gate-chip">Pengumuman &amp; Jadwal</span>
+            <span class="gate-chip">Status Pembayaran</span>
+            <span class="gate-chip">Profil Pribadi</span>
+          </div>
+
+          <div id="portalAlert" class="alert hidden" role="alert"></div>
+
+          <form id="portalLoginForm" novalidate class="plc-form">
+            <div class="plc-row">
+              <div class="plc-field">
+                <label for="portalId">Registration ID</label>
+                <input type="text" id="portalId" placeholder="Contoh: ITBC-2026-0001" required autocomplete="username" />
+                <span class="field-error"></span>
+              </div>
+
+              <div class="plc-field">
+                <label for="portalEmail">Email Terdaftar</label>
+                <input type="email" id="portalEmail" placeholder="nama@gmail.com" required autocomplete="email" />
+                <span class="field-error"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn plc-submit" id="portalCheckBtn">
+              <span>Masuk ke Portal Saya</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <div class="gate-bottom">
+            <div class="plc-trust">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Halaman pribadi terlindungi — hanya dapat diakses oleh pemilik ID &amp; Email.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE B: FULL-PAGE PERSONAL STUDENT DASHBOARD (muncul setelah login) -->
+      <div id="portalResult" class="portal-workspace hidden"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: SUCCESS RECEIPT ==================== -->
+    <section id="successView" class="card receipt-card hidden">
+      <div class="receipt-top">
+        <img src="assets/itbc-logo-transparent.png" alt="ITBC Campus" class="receipt-logo" />
+        <span class="status-badge badge-success" id="receiptBadge">TERDAFTAR</span>
+      </div>
+      <div class="receipt-hero">
+        <div class="check-circle">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 id="receiptTitle">Pendaftaran Berhasil Dikirim!</h2>
+        <p id="receiptSubtitle">Simpan nomor registrasi di bawah ini sebagai bukti pendaftaran dan referensi saat mengunggah bukti pembayaran.</p>
+        <div class="reg-id-box">
+          <span class="reg-id-label">REGISTRATION ID</span>
+          <strong id="receiptRegId">ITBC-2026-0001</strong>
+          <button type="button" class="copy-btn" id="copyIdBtn">Salin ID</button>
+        </div>
+      </div>
+
+      <div id="receiptGrid" class="receipt-grid"></div>
+      <div id="receiptProofBox" class="receipt-proof hidden"></div>
+
+      <div class="receipt-actions no-print">
+        <button type="button" class="btn btn-secondary" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak / Simpan PDF
+        </button>
+        <button type="button" class="btn btn-primary" id="registerAnotherBtn">Daftar Mahasiswa Lain</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/itbc-shield.png" alt="" class="footer-shield" />
+        <div>
+          <strong>ITBC Campus</strong>
+          <span>Institut Teknologi dan Bisnis Carnegie</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <span id="connectionStatus" class="conn-pill">Status: Terhubung Google Sheets</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Help Button -->
+  <a href="#" target="_blank" rel="noopener" class="wa-fab no-print" id="waFab" aria-label="Chat WhatsApp Tim IT (Sir Jose)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.9-9.86 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    <span class="wa-fab-label">IT Contact</span>
+  </a>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
