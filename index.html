@@ -212,46 +212,41 @@
       </div>
     </section>
 
-    <!-- Program & Promo Unggulan (Auto-Moving Carousel) -->
+    <!-- Program & Promo Unggulan (Split Showcase) -->
     <section class="lp-section lp-section-alt">
-      <div class="container">
-        <div class="lp-sec-head">
+      <div class="container lp-split">
+        <div class="lp-split-copy">
           <span class="lp-sec-eyebrow">Program &amp; Promosi Unggulan</span>
           <h2>Peluang Global Bersama ITBC Campus</h2>
-          <p>Program pertukaran mahasiswa ke Taiwan, kelas internasional berbahasa Inggris, hingga jalur cepat S2 (3+2).</p>
+          <p>Program pertukaran mahasiswa gratis ke Taiwan, kelas internasional berbahasa Inggris, hingga jalur cepat S2 (3+2).</p>
+          <div class="lp-split-actions">
+            <button type="button" class="btn btn-primary" data-switch="register">Daftar Sekarang</button>
+            <button type="button" class="btn btn-secondary" data-switch="portal">Portal Info</button>
+          </div>
         </div>
-        <div class="promo-carousel" id="promoCarousel">
-          <div class="promo-track" id="promoTrack">
-            <div class="promo-slide"><img src="assets/promo-1.jpg" alt="ITBC Campus Global Future & Free Exchange Student to Taiwan" loading="lazy" /></div>
-            <div class="promo-slide"><img src="assets/promo-2.jpg" alt="Free Student Exchange to Taiwan - Partner Universities" loading="lazy" /></div>
-            <div class="promo-slide"><img src="assets/promo-3.jpg" alt="Open Registration International Classes" loading="lazy" /></div>
-            <div class="promo-slide"><img src="assets/promo-4.jpg" alt="Fast Track to a Master's 3+2 Program Taiwan" loading="lazy" /></div>
-          </div>
-          <div class="promo-controls">
-            <button type="button" class="promo-nav" id="promoPrev" aria-label="Sebelumnya">&lsaquo;</button>
-            <div class="promo-dots" id="promoDots"></div>
-            <button type="button" class="promo-nav" id="promoNext" aria-label="Berikutnya">&rsaquo;</button>
-          </div>
+        <div class="lp-split-frame promo-frame" id="promoShowcase">
+          <img src="assets/promo-1.jpg" alt="Promosi ITBC Campus" id="promoMainImg" />
+          <button type="button" class="frame-arrow frame-prev" id="promoPrev" aria-label="Sebelumnya">&lsaquo;</button>
+          <button type="button" class="frame-arrow frame-next" id="promoNext" aria-label="Berikutnya">&rsaquo;</button>
         </div>
       </div>
     </section>
 
-    <!-- Fasilitas Kampus (1 Frame Slider + Thumbnail) -->
+    <!-- Fasilitas Kampus (Split Showcase) -->
     <section class="lp-section" id="facilitySection">
-      <div class="container">
-        <div class="lp-sec-head">
+      <div class="container lp-split">
+        <div class="lp-split-copy">
           <span class="lp-sec-eyebrow">Fasilitas Kampus</span>
-          <h2>Lingkungan Belajar Modern &amp; Nyaman</h2>
-          <p>Klik panah atau thumbnail di bawah untuk melihat seluruh fasilitas ITBC Campus.</p>
-        </div>
-        <div class="facility-showcase" id="facilityShowcase">
-          <div class="facility-stage">
-            <img src="assets/facility-1.jpg" alt="Computer Laboratory" id="facilityMainImg" />
-            <button type="button" class="fac-arrow fac-prev" id="facPrev" aria-label="Fasilitas Sebelumnya">&lsaquo;</button>
-            <button type="button" class="fac-arrow fac-next" id="facNext" aria-label="Fasilitas Berikutnya">&rsaquo;</button>
-            <div class="fac-counter" id="facCounter">1 / 9</div>
+          <h2>Jelajahi Fasilitas &amp; Kehidupan Kampus</h2>
+          <p id="facilityCaption">Computer Laboratory — Lingkungan belajar modern &amp; nyaman untuk teori maupun praktik langsung.</p>
+          <div class="lp-split-actions">
+            <button type="button" class="btn btn-primary" data-switch="register">Daftar Sekarang</button>
           </div>
-          <div class="facility-thumbs" id="facilityThumbs"></div>
+        </div>
+        <div class="lp-split-frame" id="facilityShowcase">
+          <img src="assets/facility-1.jpg" alt="Computer Laboratory" id="facilityMainImg" />
+          <button type="button" class="frame-arrow frame-prev" id="facPrev" aria-label="Sebelumnya">&lsaquo;</button>
+          <button type="button" class="frame-arrow frame-next" id="facNext" aria-label="Berikutnya">&rsaquo;</button>
         </div>
       </div>
     </section>

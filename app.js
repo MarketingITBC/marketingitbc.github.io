@@ -1552,108 +1552,74 @@
     setupUploadZone('#subProofFile', '#subUploadZone', '#subUploadEmpty', '#subUploadPreview', '#subProofError', 'subProof');
   }
 
-  // Promo Carousel (gerak otomatis + jeda saat hover)
-  function initPromoCarousel() {
-    const carousel = $('#promoCarousel');
-    const track = $('#promoTrack');
-    const dotsWrap = $('#promoDots');
-    if (!carousel || !track || !dotsWrap) return;
+  // Promo & Facility Split Showcases (1 frame bersih yang berganti otomatis)
+  function initSplitSlider({ boxSel, imgSel, prevSel, nextSel, captionSel, items, intervalMs }) {
+    const box = $(boxSel);
+    const img = $(imgSel);
+    if (!box || !img || !items.length) return;
 
-    const slides = Array.from(track.children);
-    let index = 0;
-    let timer = null;
-
-    const visibleCount = () => (window.innerWidth <= 600 ? 1 : (window.innerWidth <= 900 ? 2 : 3));
-    const maxIndex = () => Math.max(0, slides.length - visibleCount());
-
-    const renderDots = () => {
-      const total = maxIndex() + 1;
-      dotsWrap.innerHTML = Array.from({ length: total }, (_, i) =>
-        `<button type="button" class="promo-dot ${i === index ? 'active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`
-      ).join('');
-      dotsWrap.querySelectorAll('.promo-dot').forEach((d) => {
-        d.addEventListener('click', () => go(Number(d.dataset.slide)));
-      });
-    };
-
-    const go = (target) => {
-      const m = maxIndex();
-      index = target > m ? 0 : (target < 0 ? m : target);
-      const slideW = slides[0].getBoundingClientRect().width + 18;
-      track.style.transform = `translateX(-${index * slideW}px)`;
-      dotsWrap.querySelectorAll('.promo-dot').forEach((d, i) => d.classList.toggle('active', i === index));
-    };
-
-    const start = () => {
-      stop();
-      timer = setInterval(() => go(index + 1), 3400);
-    };
-    const stop = () => {
-      if (timer) clearInterval(timer);
-    };
-
-    $('#promoPrev').addEventListener('click', () => { go(index - 1); start(); });
-    $('#promoNext').addEventListener('click', () => { go(index + 1); start(); });
-    carousel.addEventListener('mouseenter', stop);
-    carousel.addEventListener('mouseleave', start);
-    window.addEventListener('resize', () => { renderDots(); go(Math.min(index, maxIndex())); });
-
-    renderDots();
-    go(0);
-    start();
-  }
-
-  // Facility Showcase (1 frame auto-slider + clickable thumbnails)
-  function initFacilityShowcase() {
-    const stage = $('#facilityShowcase');
-    const mainImg = $('#facilityMainImg');
-    const counter = $('#facCounter');
-    const thumbsWrap = $('#facilityThumbs');
-    if (!stage || !mainImg || !thumbsWrap) return;
-
-    const items = [
-      { src: 'assets/facility-1.jpg', label: 'Computer Laboratory' },
-      { src: 'assets/facility-2.jpg', label: 'Cafeteria' },
-      { src: 'assets/facility-3.jpg', label: 'Marketing Office' },
-      { src: 'assets/facility-4.jpg', label: 'Wisdom Hall' },
-      { src: 'assets/facility-5.jpg', label: 'Classroom' },
-      { src: 'assets/facility-6.jpg', label: 'Gym' },
-      { src: 'assets/facility-7.jpg', label: 'Parking Area' },
-      { src: 'assets/facility-8.jpg', label: 'Dance Studio' },
-      { src: 'assets/facility-9.jpg', label: 'Mini Library' },
-    ];
-
+    const cap = captionSel ? $(captionSel) : null;
     let idx = 0;
     let timer = null;
 
-    thumbsWrap.innerHTML = items.map((it, i) =>
-      `<button type="button" class="fac-thumb ${i === 0 ? 'active' : ''}" data-idx="${i}" title="${it.label}"><img src="${it.src}" alt="${it.label}" loading="lazy" /></button>`
-    ).join('');
-
     const show = (n) => {
       idx = (n + items.length) % items.length;
-      mainImg.src = items[idx].src;
-      mainImg.alt = items[idx].label;
-      if (counter) counter.textContent = `${idx + 1} / ${items.length}`;
-      thumbsWrap.querySelectorAll('.fac-thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+      img.src = items[idx].src;
+      img.alt = items[idx].label;
+      if (cap && items[idx].caption) cap.textContent = items[idx].caption;
     };
 
     const start = () => {
       stop();
-      timer = setInterval(() => show(idx + 1), 3600);
+      timer = setInterval(() => show(idx + 1), intervalMs);
     };
     const stop = () => {
       if (timer) clearInterval(timer);
     };
 
-    $('#facPrev').addEventListener('click', () => { show(idx - 1); start(); });
-    $('#facNext').addEventListener('click', () => { show(idx + 1); start(); });
-    thumbsWrap.querySelectorAll('.fac-thumb').forEach((t) => {
-      t.addEventListener('click', () => { show(Number(t.dataset.idx)); start(); });
-    });
-    stage.addEventListener('mouseenter', stop);
-    stage.addEventListener('mouseleave', start);
+    if ($(prevSel)) $(prevSel).addEventListener('click', () => { show(idx - 1); start(); });
+    if ($(nextSel)) $(nextSel).addEventListener('click', () => { show(idx + 1); start(); });
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
     start();
+  }
+
+  function initPromoCarousel() {
+    initSplitSlider({
+      boxSel: '#promoShowcase',
+      imgSel: '#promoMainImg',
+      prevSel: '#promoPrev',
+      nextSel: '#promoNext',
+      items: [
+        { src: 'assets/promo-1.jpg', label: 'ITBC Campus Global Future & Exchange Taiwan' },
+        { src: 'assets/promo-2.jpg', label: 'Free Student Exchange to Taiwan' },
+        { src: 'assets/promo-3.jpg', label: 'Open Registration International Classes' },
+        { src: 'assets/promo-4.jpg', label: 'Fast Track to Master 3+2 Program' },
+      ],
+      intervalMs: 3600,
+    });
+  }
+
+  function initFacilityShowcase() {
+    initSplitSlider({
+      boxSel: '#facilityShowcase',
+      imgSel: '#facilityMainImg',
+      prevSel: '#facPrev',
+      nextSel: '#facNext',
+      captionSel: '#facilityCaption',
+      items: [
+        { src: 'assets/facility-1.jpg', label: 'Computer Laboratory', caption: 'Computer Laboratory — Ruang praktik komputer modern untuk menunjang perkuliahan IT & IS.' },
+        { src: 'assets/facility-2.jpg', label: 'Cafeteria', caption: 'Cafeteria — Tempat nyaman untuk beristirahat, bersantap, dan berdiskusi bersama teman.' },
+        { src: 'assets/facility-3.jpg', label: 'Marketing Office', caption: 'Marketing Office — Pusat layanan informasi pendaftaran, beasiswa, dan konsultasi mahasiswa.' },
+        { src: 'assets/facility-4.jpg', label: 'Wisdom Hall', caption: 'Wisdom Hall — Aula serbaguna untuk seminar, kuliah umum, dan kegiatan mahasiswa.' },
+        { src: 'assets/facility-5.jpg', label: 'Classroom', caption: 'Classroom — Ruang kelas modern yang kondusif untuk diskusi interaktif.' },
+        { src: 'assets/facility-6.jpg', label: 'Gym', caption: 'Gym — Fasilitas kebugaran mahasiswa agar tetap sehat dan produktif.' },
+        { src: 'assets/facility-7.jpg', label: 'Parking Area', caption: 'Parking Area — Area parkir luas, aman, dan mudah diakses.' },
+        { src: 'assets/facility-8.jpg', label: 'Dance Studio', caption: 'Dance Studio — Studio kreatif untuk pengembangan bakat dan UKM mahasiswa.' },
+        { src: 'assets/facility-9.jpg', label: 'Mini Library', caption: 'Mini Library — Sudut baca tenang dengan koleksi buku dan referensi akademik.' },
+      ],
+      intervalMs: 3800,
+    });
   }
 
   // Boot
