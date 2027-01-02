@@ -1603,6 +1603,59 @@
     start();
   }
 
+  // Facility Showcase (1 frame auto-slider + clickable thumbnails)
+  function initFacilityShowcase() {
+    const stage = $('#facilityShowcase');
+    const mainImg = $('#facilityMainImg');
+    const counter = $('#facCounter');
+    const thumbsWrap = $('#facilityThumbs');
+    if (!stage || !mainImg || !thumbsWrap) return;
+
+    const items = [
+      { src: 'assets/facility-1.jpg', label: 'Computer Laboratory' },
+      { src: 'assets/facility-2.jpg', label: 'Cafeteria' },
+      { src: 'assets/facility-3.jpg', label: 'Marketing Office' },
+      { src: 'assets/facility-4.jpg', label: 'Wisdom Hall' },
+      { src: 'assets/facility-5.jpg', label: 'Classroom' },
+      { src: 'assets/facility-6.jpg', label: 'Gym' },
+      { src: 'assets/facility-7.jpg', label: 'Parking Area' },
+      { src: 'assets/facility-8.jpg', label: 'Dance Studio' },
+      { src: 'assets/facility-9.jpg', label: 'Mini Library' },
+    ];
+
+    let idx = 0;
+    let timer = null;
+
+    thumbsWrap.innerHTML = items.map((it, i) =>
+      `<button type="button" class="fac-thumb ${i === 0 ? 'active' : ''}" data-idx="${i}" title="${it.label}"><img src="${it.src}" alt="${it.label}" loading="lazy" /></button>`
+    ).join('');
+
+    const show = (n) => {
+      idx = (n + items.length) % items.length;
+      mainImg.src = items[idx].src;
+      mainImg.alt = items[idx].label;
+      if (counter) counter.textContent = `${idx + 1} / ${items.length}`;
+      thumbsWrap.querySelectorAll('.fac-thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+    };
+
+    const start = () => {
+      stop();
+      timer = setInterval(() => show(idx + 1), 3600);
+    };
+    const stop = () => {
+      if (timer) clearInterval(timer);
+    };
+
+    $('#facPrev').addEventListener('click', () => { show(idx - 1); start(); });
+    $('#facNext').addEventListener('click', () => { show(idx + 1); start(); });
+    thumbsWrap.querySelectorAll('.fac-thumb').forEach((t) => {
+      t.addEventListener('click', () => { show(Number(t.dataset.idx)); start(); });
+    });
+    stage.addEventListener('mouseenter', stop);
+    stage.addEventListener('mouseleave', start);
+    start();
+  }
+
   // Boot
   initConfigUI();
   loadDraft();
@@ -1610,6 +1663,7 @@
   updateStandalonePaymentFields();
   bindEvents();
   initPromoCarousel();
+  initFacilityShowcase();
   switchMode('home');
   initIntroSplash();
 })();

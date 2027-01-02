@@ -3650,40 +3650,112 @@ body {
   background: var(--crimson);
 }
 
-.facility-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+.facility-showcase {
+  max-width: 820px;
+  margin: 0 auto;
 }
 
-.facility-card {
+.facility-stage {
   position: relative;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--border);
   background: #111;
-  aspect-ratio: 4 / 3;
-  box-shadow: var(--shadow-sm);
+  aspect-ratio: 16 / 9;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
-.facility-card img {
+.facility-stage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  transition: opacity 0.25s ease;
 }
 
-.facility-card:hover img {
-  transform: scale(1.04);
+.fac-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(17, 19, 24, 0.65);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+  transition: background 0.16s ease;
+}
+
+.fac-arrow:hover {
+  background: var(--crimson);
+}
+
+.fac-prev { left: 14px; }
+.fac-next { right: 14px; }
+
+.fac-counter {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(17, 19, 24, 0.72);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.facility-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  justify-content: center;
+}
+
+.fac-thumb {
+  flex: 0 0 74px;
+  height: 50px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  background: #111;
+  cursor: pointer;
+  opacity: 0.58;
+  transition: all 0.16s ease;
+}
+
+.fac-thumb:hover {
+  opacity: 0.9;
+}
+
+.fac-thumb.active {
+  border-color: var(--crimson);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.fac-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 900px) {
   .promo-slide { flex: 0 0 calc((100% - 18px) / 2); }
-  .facility-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 600px) {
   .promo-slide { flex: 0 0 100%; }
-  .facility-grid { grid-template-columns: 1fr; }
+  .facility-thumbs { justify-content: flex-start; }
+  .fac-arrow { width: 34px; height: 34px; font-size: 1.15rem; }
 }
