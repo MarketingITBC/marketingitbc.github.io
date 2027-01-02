@@ -16,6 +16,7 @@
 const CONFIG = {
   SHEETS: {
     DASHBOARD: 'Dashboard',
+    ANTREAN: 'Antrean Verifikasi',
     FORM: 'Form Responses',
     MAHASISWA: 'Data Mahasiswa Baru',
     PEMBAYARAN: 'Pembayaran Mahasiswa Baru',
@@ -71,6 +72,7 @@ function setupSpreadsheet() {
   const sep = getFormulaSeparator_(ss);
 
   const dashSheet = getOrCreateSheet_(ss, CONFIG.SHEETS.DASHBOARD);
+  const antreanSheet = getOrCreateSheet_(ss, CONFIG.SHEETS.ANTREAN);
   const pilihanSheet = getOrCreateSheet_(ss, CONFIG.SHEETS.PILIHAN);
   const formSheet = getOrCreateSheet_(ss, CONFIG.SHEETS.FORM);
   const mhsSheet = getOrCreateSheet_(ss, CONFIG.SHEETS.MAHASISWA);
@@ -79,12 +81,13 @@ function setupSpreadsheet() {
   const infoSheet = getOrCreateSheet_(ss, CONFIG.SHEETS.PENGUMUMAN);
 
   // Urutan tab yang rapi
-  [dashSheet, formSheet, mhsSheet, paySheet, histSheet, infoSheet, pilihanSheet].forEach(function (sh, idx) {
+  [dashSheet, antreanSheet, formSheet, mhsSheet, paySheet, histSheet, infoSheet, pilihanSheet].forEach(function (sh, idx) {
     ss.setActiveSheet(sh);
     ss.moveActiveSheet(idx + 1);
   });
 
   setupDaftarPilihan_(pilihanSheet);
+  setupAntreanVerifikasi_(antreanSheet);
   setupFormResponses_(formSheet);
   setupDataMahasiswa_(mhsSheet, pilihanSheet, sep);
   setupPembayaranMahasiswa_(paySheet, sep);
@@ -244,6 +247,174 @@ function importDataAwal() {
 
   SpreadsheetApp.flush();
   Logger.log('Import selesai! ' + data.length + ' mahasiswa (ITBC-2026-0001 s/d ITBC-2026-0014) berhasil dimasukkan.');
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('PMB ITBC')
+    .addItem('Proses Antrean Verifikasi (Setujui / Tolak)', 'prosesAntreanVerifikasi')
+    .addSeparator()
+    .addItem('Setup / Rapikan Ulang Sheet', 'setupSpreadsheet')
+    .addToUi();
+}
+
+function setupAntreanVerifikasi_(sheet) {
+  sheet.setTabColor('#D97706');
+  const headers = [
+    'Status Verifikasi',
+    'Timestamp',
+    'Kode Antrean',
+    'Full Name ( as per ID )',
+    'Place Of Birth',
+    'Date Of Birth',
+    "Mother's Maiden Name",
+    'Religion',
+    'Gender',
+    'Marital Status',
+    'Home Address',
+    'Personal Phone Number',
+    "Parents' Phone Number",
+    'Education ( School )',
+    'Intended Major',
+    'Email Address',
+    'Preferred Class',
+    'Angkatan',
+    'Payment Type',
+    'Reg Fee Paid',
+    'Act Fee Paid',
+    'Payment Date',
+    'Bukti Registrasi',
+    'Bukti Kegiatan',
+    'Folder Drive',
+    'Notes',
+  ];
+  ensureSheetSize_(sheet, 20, headers.length);
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers])
+    .setBackground('#B45309')
+    .setFontColor(CONFIG.COLORS.WHITE)
+    .setFontWeight('bold')
+    .setHorizontalAlignment('center')
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+  sheet.setRowHeight(1, 40);
+  sheet.setFrozenRows(1);
+  sheet.setFrozenColumns(4);
+
+  const rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Menunggu', 'Setujui', 'Tolak'], true)
+    .setAllowInvalid(false).build();
+  sheet.getRange(2, 1, 100, 1).setDataValidation(rule);
+
+  const stRange = sheet.getRange(2, 1, 100, 1);
+  sheet.setConditionalFormatRules([
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Menunggu')
+      .setBackground('#FFF2CC').setFontColor('#7F6000').setRanges([stRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Setujui')
+      .setBackground('#C6EFCE').setFontColor('#006100').setRanges([stRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Tolak')
+      .setBackground('#FFC7CE').setFontColor('#9C0006').setRanges([stRange]).build(),
+  ]);
+}
+
+/**
+ * Jalankan dari menu "PMB ITBC -> Proses Antrean Verifikasi" untuk memindahkan
+ * pendaftar berstatus "Setujui" ke Spreadsheet utama & menghapus yang "Tolak".
+ */
+function prosesAntreanVerifikasi() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const antreanSheet = ss.getSheetByName(CONFIG.SHEETS.ANTREAN);
+  const formSheet = ss.getSheetByName(CONFIG.SHEETS.FORM);
+  const mhsSheet = ss.getSheetByName(CONFIG.SHEETS.MAHASISWA);
+  const paySheet = ss.getSheetByName(CONFIG.SHEETS.PEMBAYARAN);
+  if (!antreanSheet || antreanSheet.getLastRow() < 2) return;
+
+  const sep = getFormulaSeparator_(ss);
+  const lastRow = antreanSheet.getLastRow();
+  const values = antreanSheet.getRange(2, 1, lastRow - 1, 26).getValues();
+  const formulas = antreanSheet.getRange(2, 23, lastRow - 1, 3).getFormulas();
+
+  let approved = 0;
+  let rejected = 0;
+
+  for (let i = values.length - 1; i >= 0; i--) {
+    const status = String(values[i][0] || '').trim();
+    const rowNum = 2 + i;
+
+    if (status === 'Tolak') {
+      antreanSheet.deleteRow(rowNum);
+      rejected++;
+      continue;
+    }
+
+    if (status === 'Setujui') {
+      const r = values[i];
+      const f = formulas[i];
+      const nextFormRow = Math.max(2, formSheet.getLastRow() + 1);
+      const seqNum = nextFormRow - 1;
+      const now = new Date();
+      const regId = 'ITBC-' + now.getFullYear() + '-' + String(seqNum).padStart(4, '0') + '-' + randomCode_(4);
+
+      const formRowVals = [[
+        r[1] || now,
+        regId,
+        r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10],
+        "'" + String(r[11] || '').replace(/^'/, ''),
+        "'" + String(r[12] || '').replace(/^'/, ''),
+        r[13], r[14], r[15], r[16], r[17], r[18],
+        Number(r[19]) || 0,
+        Number(r[20]) || 0,
+        r[21] || '',
+        f[0] || '',
+        f[1] || '',
+        f[2] || '',
+        r[25] || '',
+      ]];
+      formSheet.getRange(nextFormRow, 1, 1, 25).setValues(formRowVals);
+      formSheet.getRange(nextFormRow, 1).setNumberFormat('dd/mm/yyyy hh:mm');
+      formSheet.getRange(nextFormRow, 5).setNumberFormat('dd/mm/yyyy');
+      formSheet.getRange(nextFormRow, 19, 1, 2).setNumberFormat('"Rp "#,##0');
+      if (r[21]) formSheet.getRange(nextFormRow, 21).setNumberFormat('dd/mm/yyyy');
+
+      const targetRow = nextFormRow + 3;
+      if (mhsSheet) {
+        mhsSheet.getRange(targetRow, 5).setValue(r[16] || 'Regular Class');
+        mhsSheet.getRange(targetRow, 6).setValue(r[17] || 'Angkatan 2027');
+        mhsSheet.getRange(targetRow, 7).setValue('Aktif');
+      }
+
+      const regPaid = Number(r[19]) || 0;
+      const actPaid = Number(r[20]) || 0;
+      const payDate = r[21] || '';
+      if (paySheet) {
+        paySheet.getRange(targetRow, 3).setValue(CONFIG.DEFAULT_FEES.REGISTRASI);
+        paySheet.getRange(targetRow, 4).setValue(regPaid);
+        if (regPaid > 0 && payDate) paySheet.getRange(targetRow, 5).setValue(payDate);
+        paySheet.getRange(targetRow, 8).setValue(CONFIG.DEFAULT_FEES.KEGIATAN);
+        paySheet.getRange(targetRow, 9).setValue(actPaid);
+        if (actPaid > 0 && payDate) paySheet.getRange(targetRow, 10).setValue(payDate);
+        if (f[0]) paySheet.getRange(targetRow, 14).setFormula(f[0]);
+        if (f[1]) paySheet.getRange(targetRow, 15).setFormula(f[1]);
+        if (f[2]) paySheet.getRange(targetRow, 16).setFormula(f[2]);
+      }
+
+      const mReg = String(f[0] || '').match(/HYPERLINK\("([^"]+)"/i);
+      const mAct = String(f[1] || '').match(/HYPERLINK\("([^"]+)"/i);
+      const mFld = String(f[2] || '').match(/HYPERLINK\("([^"]+)"/i);
+      const folderUrl = mFld && mFld[1] ? mFld[1] : '';
+      if (regPaid > 0 && mReg && mReg[1]) {
+        appendHistoryRow_(ss, sep, regId, r[3], 'Uang Registrasi', 1, regPaid, payDate, mReg[1], folderUrl, r[25] || '');
+      }
+      if (actPaid > 0 && mAct && mAct[1]) {
+        appendHistoryRow_(ss, sep, regId, r[3], 'Uang Kegiatan', 1, actPaid, payDate, mAct[1], folderUrl, r[25] || '');
+      }
+
+      antreanSheet.deleteRow(rowNum);
+      approved++;
+    }
+  }
+
+  SpreadsheetApp.flush();
+  Logger.log('Antrean diproses: ' + approved + ' disetujui, ' + rejected + ' ditolak.');
 }
 
 function setupDaftarPilihan_(sheet) {
@@ -1286,10 +1457,14 @@ function handleRegistration_(data) {
 
   // Catat rate limit hanya setelah semua data & file valid tersimpan (supaya user asli tidak terkunci jika salah file)
 
+  let antreanSheet = ss.getSheetByName(CONFIG.SHEETS.ANTREAN);
+  if (!antreanSheet) {
+    antreanSheet = getOrCreateSheet_(ss, CONFIG.SHEETS.ANTREAN);
+    setupAntreanVerifikasi_(antreanSheet);
+  }
   const now = new Date();
-  const nextFormRow = Math.max(2, formSheet.getLastRow() + 1);
-  const seqNum = nextFormRow - 1;
-  const regId = 'ITBC-' + now.getFullYear() + '-' + String(seqNum).padStart(4, '0') + '-' + randomCode_(4);
+  const nextAntreanRow = Math.max(2, antreanSheet.getLastRow() + 1);
+  const regId = 'REQ-' + now.getFullYear() + '-' + randomCode_(4);
   const sep = getFormulaSeparator_(ss);
 
   const paymentType = data.paymentType || 'Belum Bayar';
@@ -1332,7 +1507,8 @@ function handleRegistration_(data) {
     }
   }
 
-  const formValues = [[
+  const antreanValues = [[
+    'Menunggu',
     now,
     regId,
     String(data.fullName).trim(),
@@ -1360,32 +1536,11 @@ function handleRegistration_(data) {
     notes,
   ]];
 
-  formSheet.getRange(nextFormRow, 1, 1, formValues[0].length).setValues(formValues);
-  formSheet.getRange(nextFormRow, 1).setNumberFormat('dd/mm/yyyy hh:mm');
-  formSheet.getRange(nextFormRow, 5).setNumberFormat('dd/mm/yyyy');
-  formSheet.getRange(nextFormRow, 19, 1, 2).setNumberFormat('"Rp "#,##0');
-  if (payDate) formSheet.getRange(nextFormRow, 21).setNumberFormat('dd/mm/yyyy');
-
-  const targetRow = nextFormRow + 3;
-  if (mhsSheet) {
-    mhsSheet.getRange(targetRow, 5).setValue(String(data.preferredClass || 'Regular Class'));
-    mhsSheet.getRange(targetRow, 6).setValue(String(data.angkatan || 'Angkatan 2027'));
-    mhsSheet.getRange(targetRow, 7).setValue('Aktif');
-  }
-
-  if (paySheet) {
-    paySheet.getRange(targetRow, 3).setValue(regFee);
-    paySheet.getRange(targetRow, 4).setValue(regPaid);
-    if (regPaid > 0 && payDate) paySheet.getRange(targetRow, 5).setValue(payDate);
-
-    paySheet.getRange(targetRow, 8).setValue(actFee);
-    paySheet.getRange(targetRow, 9).setValue(actPaid);
-    if (actPaid > 0 && payDate) paySheet.getRange(targetRow, 10).setValue(payDate);
-
-    if (regProofFormula) paySheet.getRange(targetRow, 14).setFormula(regProofFormula);
-    if (actProofFormula) paySheet.getRange(targetRow, 15).setFormula(actProofFormula);
-    if (folderFormula) paySheet.getRange(targetRow, 16).setFormula(folderFormula);
-  }
+  antreanSheet.getRange(nextAntreanRow, 1, 1, antreanValues[0].length).setValues(antreanValues);
+  antreanSheet.getRange(nextAntreanRow, 2).setNumberFormat('dd/mm/yyyy hh:mm');
+  antreanSheet.getRange(nextAntreanRow, 6).setNumberFormat('dd/mm/yyyy');
+  antreanSheet.getRange(nextAntreanRow, 20, 1, 2).setNumberFormat('"Rp "#,##0');
+  if (payDate) antreanSheet.getRange(nextAntreanRow, 22).setNumberFormat('dd/mm/yyyy');
 
   cache.put(burstKey, String(burstCount + 1), 300);
   cache.put(emailCoolKey, '1', CONFIG.SECURITY.DUPLICATE_COOLDOWN_SEC);
@@ -1393,10 +1548,11 @@ function handleRegistration_(data) {
 
   return jsonResponse_({
     ok: true,
+    pendingApproval: true,
     registrationId: regId,
-    row: nextFormRow,
+    row: nextAntreanRow,
     hasProof: Boolean(regProofFormula || actProofFormula),
-    message: 'Pendaftaran berhasil disimpan ke Google Spreadsheet.',
+    message: 'Pendaftaran berhasil dikirim dan masuk ke Antrean Verifikasi panitia PMB ITBC.',
   });
 }
 

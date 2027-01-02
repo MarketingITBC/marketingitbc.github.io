@@ -596,8 +596,10 @@
 
       localStorage.removeItem(DRAFT_KEY);
       renderReceipt({
-        title: 'Pendaftaran Berhasil Dikirim!',
-        subtitle: 'Data Anda telah tercatat langsung di Google Spreadsheet Penerimaan Mahasiswa Baru ITBC Campus.',
+        title: result.pendingApproval ? 'Pendaftaran Diterima (Menunggu Verifikasi)' : 'Pendaftaran Berhasil Dikirim!',
+        subtitle: result.pendingApproval
+          ? 'Data Anda telah diterima dan sedang menunggu konfirmasi panitia PMB ITBC Campus sebelum masuk ke daftar resmi.'
+          : 'Data Anda telah tercatat langsung di Google Spreadsheet Penerimaan Mahasiswa Baru ITBC Campus.',
         regId: result.registrationId,
         data: payload,
         proofLocal: state.regProof,
@@ -1550,12 +1552,64 @@
     setupUploadZone('#subProofFile', '#subUploadZone', '#subUploadEmpty', '#subUploadPreview', '#subProofError', 'subProof');
   }
 
+  // Promo Carousel (gerak otomatis + jeda saat hover)
+  function initPromoCarousel() {
+    const carousel = $('#promoCarousel');
+    const track = $('#promoTrack');
+    const dotsWrap = $('#promoDots');
+    if (!carousel || !track || !dotsWrap) return;
+
+    const slides = Array.from(track.children);
+    let index = 0;
+    let timer = null;
+
+    const visibleCount = () => (window.innerWidth <= 600 ? 1 : (window.innerWidth <= 900 ? 2 : 3));
+    const maxIndex = () => Math.max(0, slides.length - visibleCount());
+
+    const renderDots = () => {
+      const total = maxIndex() + 1;
+      dotsWrap.innerHTML = Array.from({ length: total }, (_, i) =>
+        `<button type="button" class="promo-dot ${i === index ? 'active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`
+      ).join('');
+      dotsWrap.querySelectorAll('.promo-dot').forEach((d) => {
+        d.addEventListener('click', () => go(Number(d.dataset.slide)));
+      });
+    };
+
+    const go = (target) => {
+      const m = maxIndex();
+      index = target > m ? 0 : (target < 0 ? m : target);
+      const slideW = slides[0].getBoundingClientRect().width + 18;
+      track.style.transform = `translateX(-${index * slideW}px)`;
+      dotsWrap.querySelectorAll('.promo-dot').forEach((d, i) => d.classList.toggle('active', i === index));
+    };
+
+    const start = () => {
+      stop();
+      timer = setInterval(() => go(index + 1), 3400);
+    };
+    const stop = () => {
+      if (timer) clearInterval(timer);
+    };
+
+    $('#promoPrev').addEventListener('click', () => { go(index - 1); start(); });
+    $('#promoNext').addEventListener('click', () => { go(index + 1); start(); });
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    window.addEventListener('resize', () => { renderDots(); go(Math.min(index, maxIndex())); });
+
+    renderDots();
+    go(0);
+    start();
+  }
+
   // Boot
   initConfigUI();
   loadDraft();
   updatePaymentSection();
   updateStandalonePaymentFields();
   bindEvents();
+  initPromoCarousel();
   switchMode('home');
   initIntroSplash();
 })();
